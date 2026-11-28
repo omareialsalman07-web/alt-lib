@@ -2,7 +2,6 @@
 #include "alt/array.h"
 
 #include "alt/vector.h"
-#include "alt/list.h"
 #include <vector>
 
 void testArray()

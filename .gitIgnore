@@ -1,3 +1,2 @@
-\.vs
-\out
-src/main.cpp
+.vs/
+/build

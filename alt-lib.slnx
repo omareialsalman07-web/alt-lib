@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="alt-lib.vcxproj" Id="f5f81b3d-aa40-44f4-97fa-3aa8fab48b70" />
+</Solution>
