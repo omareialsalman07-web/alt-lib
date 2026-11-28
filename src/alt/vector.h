@@ -76,6 +76,36 @@ namespace alt {
 			return *this;
 		}
 
+		// Moving
+		vector(vector<T>&& others) 
+		{
+			m_Data = others.m_Data;
+			m_Size = others.size();
+			m_Capacity = others.capacity();
+
+			others.m_Size = 0;
+			others.m_Capacity = 0;
+			others.m_Data = nullptr;
+		}
+
+		vector<T>& operator=(vector<T>&& others)
+		{
+			if (this == &others)
+				return *this;
+
+			delete[] m_Data;
+
+			m_Data = others.m_Data;
+			m_Size = others.size();
+			m_Capacity = others.capacity();
+
+			others.m_Data = nullptr;
+			others.m_Size = 0;
+			others.m_Capacity = 0;
+
+			return *this;
+		}
+
 		~vector()
 		{
 			delete[] m_Data;
@@ -97,7 +127,7 @@ namespace alt {
 
 			for (size_t i = 0; i < m_Size; i++)
 			{
-				m_Data[i] = prevData[i];
+				m_Data[i] = std::move(prevData[i]);
 			}
 
 			delete[] prevData;
@@ -106,6 +136,7 @@ namespace alt {
 		size_t size() const { return m_Size; }
 		size_t capacity() const { return m_Capacity; }
 		T* Data() { return m_Data; }
+		bool empty() { return m_Size == 0; }
 
 		T& operator[](size_t index)
 		{
@@ -131,6 +162,42 @@ namespace alt {
 			m_Data[m_Size] = value;
 			m_Size++;
 		}
+
+		void insert(const size_t index, const T& value)
+		{
+			m_Size++;
+			if (m_Size >= m_Capacity)
+				grow();
+
+			for (int i = size(); i > index; i--) {
+				m_Data[i] = std::move(m_Data[i - 1]);
+			}
+
+			m_Data[index] = value;
+		}
+
+		void insert(const size_t index, T&& value)
+		{
+			m_Size++;
+			if (m_Size >= m_Capacity)
+				grow();
+
+			for (int i = size(); i > index; i--) {
+				m_Data[i] = std::move(m_Data[i - 1]);
+			}
+
+			m_Data[index] = std::move(value);
+		}
+
+		void push_back(T&& value)
+		{
+			if (m_Size >= m_Capacity)
+				grow();
+
+			m_Data[m_Size] = std::move(value);
+			m_Size++;
+		}
+
 		void pop_back()
 		{
 			if (m_Size == 0)
