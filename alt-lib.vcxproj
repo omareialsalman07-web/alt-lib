@@ -159,6 +159,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\alt\array.h" />
+    <ClInclude Include="src\alt\list.h" />
     <ClInclude Include="src\alt\vector.h" />
   </ItemGroup>
   <ItemGroup>

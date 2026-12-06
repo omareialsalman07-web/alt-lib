@@ -2,7 +2,9 @@
 #include "alt/array.h"
 
 #include "alt/vector.h"
+#include "alt/list.h"
 #include <vector>
+#include <list>
 
 void testArray()
 {
@@ -37,11 +39,28 @@ void testVector()
 	
 }
 
+void testList()
+{
+	alt::list<int> l;
+	l.push_back(10);
+	l.push_back(20);
+	l.push_back(30);
+	l.push_back(40);
+	l.push_back(50);
+
+	l.Print();
+
+	std::cout << "\n=========\n";
+	//l.pop_back();
+	l.pop_front();
+	l.Print();
+}
+
 int main() {
 
 	//testArray();
-	testVector();
-	
+	//testVector();
+	testList();
 
 	return 0;
 }
