@@ -19,6 +19,97 @@ namespace alt
 		Node* m_head;
 		Node* m_tail;
 		size_t m_size;
+		
+	public:
+		class iterator
+		{
+			Node* _current;
+		public:
+			iterator(Node* node) : _current(node) {}
+
+			iterator& operator ++() // prefix
+			{
+				_current = _current->next;
+				return *this;
+
+			}
+			iterator operator ++(int) // postfix
+			{
+				iterator temp = *this;
+				++(*this);
+				return temp;
+
+			}
+			iterator& operator --() // prefix
+			{
+				_current = _current->prev;
+				return *this;
+			}
+			iterator operator --(int) // postfix
+			{
+				iterator temp = *this;
+				--(*this);
+				return temp;
+			}
+
+			T* operator->() const
+			{
+				return &_current->value;
+			}
+
+			T& operator *() const
+			{
+				return _current->value;
+			}
+
+			bool operator ==(const iterator& others) const { return others._current == this->_current; }
+			bool operator !=(const iterator& others) const { return others._current != this->_current; }
+		};
+
+		class const_iterator
+		{
+			Node* _current;
+		public:
+			const_iterator(Node* node) : _current(node) {}
+
+			const_iterator& operator ++() // prefix
+			{
+				_current = _current->next;
+				return *this;
+
+			}
+			const_iterator operator ++(int) // postfix
+			{
+				const_iterator temp = *this;
+				++(*this);
+				return temp;
+
+			}
+			const_iterator& operator --() // prefix
+			{
+				_current = _current->prev;
+				return *this;
+			}
+			const_iterator operator --(int) // postfix
+			{
+				const_iterator temp = *this;
+				--(*this);
+				return temp;
+			}
+
+			const T* operator->() const 
+			{
+				return &_current->value;
+			}
+
+			const T& operator *() const
+			{
+				return _current->value;
+			}
+
+			bool operator ==(const const_iterator& others) const { return others._current == this->_current; }
+			bool operator !=(const const_iterator& others) const { return others._current != this->_current; }
+		};
 
 	public:
 		list() : m_head(nullptr), m_tail(nullptr), m_size(0) {}
@@ -121,6 +212,12 @@ namespace alt
 
 		void insert(); // TODO 
 		void erease(); // TODO 
+
+		iterator begin() { return iterator(m_head); }
+		iterator end() { return iterator(m_tail->next); }
+		
+		const_iterator cbegin() { return const_iterator(m_head); }
+		const_iterator cend() { return const_iterator(m_tail->next); }
 
 		size_t size() { return m_size; }
 		bool empty() { return m_size == 0; }
