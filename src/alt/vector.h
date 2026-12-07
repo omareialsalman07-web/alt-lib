@@ -77,7 +77,7 @@ namespace alt {
 		}
 
 		// Moving
-		vector(vector<T>&& others) 
+		vector(vector<T>&& others) noexcept
 		{
 			m_Data = others.m_Data;
 			m_Size = others.size();
@@ -88,7 +88,7 @@ namespace alt {
 			others.m_Data = nullptr;
 		}
 
-		vector<T>& operator=(vector<T>&& others)
+		vector<T>& operator=(vector<T>&& others) noexcept
 		{
 			if (this == &others)
 				return *this;
@@ -152,6 +152,24 @@ namespace alt {
 				throw std::out_of_range("array index out of range");
 
 			return m_Data[index];
+		}
+
+		T& back()
+		{
+			return *(m_Data + m_Size - 1);
+		}
+		const T& back() const
+		{
+			return *(m_Data + m_Size - 1);
+		}
+
+		T& front()
+		{
+			return *(m_Data);
+		}
+		const T& front() const
+		{
+			return *(m_Data);
 		}
 
 		void push_back(const T& value)
